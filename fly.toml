@@ -1,0 +1,9 @@
+app = "optibot-daily-sync"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ENSURE_ASSISTANT = "true"
+  MAX_ARTICLES = "0"

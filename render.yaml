@@ -1,0 +1,17 @@
+services:
+  - type: cron
+    name: beacon-kb-daily-sync
+    runtime: docker
+    schedule: "0 6 * * *"
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: API_KEY
+        sync: false
+      - key: OPENAI_VECTOR_STORE_ID
+        value: "vs_6b2358e942948191b3399552b43e66b9"
+      - key: OPENAI_MODEL
+        value: "gpt-5.4"
+      - key: ENSURE_ASSISTANT
+        value: "false"
+      - key: MAX_ARTICLES
+        value: "0"
