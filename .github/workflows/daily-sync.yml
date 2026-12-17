@@ -1,0 +1,43 @@
+name: Daily Knowledge Base Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t beacon-kb-sync .
+
+      - name: Run daily scraper and delta uploader
+        run: |
+          mkdir -p "${{ github.workspace }}/data"
+          docker run --rm \
+            -v "${{ github.workspace }}/data:/app/data" \
+            -e API_KEY="${{ secrets.API_KEY }}" \
+            -e OPENAI_VECTOR_STORE_ID="vs_6b2358e942948191b3399552b43e66b9" \
+            -e OPENAI_MODEL="gpt-5.4" \
+            -e ENSURE_ASSISTANT="false" \
+            -e MAX_ARTICLES="0" \
+            beacon-kb-sync main.py
+
+      - name: Print last run summary
+        if: always()
+        run: |
+          if [ -f data/last_run.json ]; then
+            cat data/last_run.json
+          fi
+
+      - name: Upload last run artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-run-summary
+          path: data/last_run.json
+          if-no-files-found: warn

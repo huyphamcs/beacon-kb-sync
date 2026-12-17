@@ -52,16 +52,12 @@ cd web && npm run dev
 
 You can also toggle **Mock: ON / OFF** in the UI header or open `?mock=1` to test the frontend without the backend.
 
-## Daily Job Deployment (Render / Railway / Fly.io)
+## Daily Job Deployment (GitHub Actions / Render / Railway / Fly.io)
 
-Included configs schedule `main.py` to run once daily (`0 6 * * *` UTC):
-- **Render**: `render.yaml` (Docker Cron Job)
-- **Railway**: `railway.json` (Dockerfile + `cronSchedule`)
-- **Fly.io**: `fly.toml` (scheduled Machine)
+- **GitHub Actions (Active)**: `.github/workflows/daily-sync.yml` builds `Dockerfile` and runs `main.py` daily at `06:00 UTC`, uploading `data/last_run.json` as an artifact.
+- **Render / Railway / Fly.io**: `render.yaml`, `railway.json`, and `fly.toml` are also included.
 
-Set `API_KEY` (and optionally `OPENAI_VECTOR_STORE_ID` / `OPENAI_ASSISTANT_ID` after the first run) in your platform's environment settings.
-
-- **Daily Job Logs / Last Run Artifact**: `<INSERT_DEPLOYED_JOB_LOGS_URL>`
+- **Daily Job Logs / Last Run Artifact**: [GitHub Actions — Daily Knowledge Base Sync](https://github.com/huyphamcs/beacon-kb-sync/actions/workflows/daily-sync.yml)
 
 ## Assistant Sanity Check
 
